@@ -21,7 +21,6 @@ import { AquariumRenderer } from "../aquarium/aquariumRenderer.ts";
 import {
     getNoteSpeed,
     isSoundMuted,
-    loadHighScores,
     setNoteSpeed,
     setSoundMuted,
 } from "../rhythmSelect/songs.ts";
@@ -151,11 +150,10 @@ export const menuScene: Scene = {
         const emptyTankEl = container.querySelector<HTMLElement>("[data-menu-empty-tank]")!;
         const emptyActionBtn = container.querySelector<HTMLButtonElement>("[data-menu-empty-action]")!;
         const navTankBadge = container.querySelector<HTMLElement>("[data-menu-nav-tank]")!;
+        const encyCountBadge = container.querySelector<HTMLElement>("[data-menu-ency-count]")!;
         const canvas = container.querySelector<HTMLCanvasElement>("[data-menu-aquarium-canvas]")!;
 
         const encyclopediaBtn = container.querySelector<HTMLButtonElement>("[data-menu-open-encyclopedia]")!;
-        const shopBtn = container.querySelector<HTMLButtonElement>("[data-menu-open-shop]")!;
-        const missionBtn = container.querySelector<HTMLButtonElement>("[data-menu-open-mission]")!;
 
         const settingsModal = container.querySelector<HTMLElement>("[data-menu-settings-modal]")!;
         const settingsCloseBtn = container.querySelector<HTMLButtonElement>("[data-menu-settings-close]")!;
@@ -242,6 +240,7 @@ export const menuScene: Scene = {
             const stockedCount = aquarium.getFish().length;
             coinsEl.textContent = totalCoins.toLocaleString("ja-JP");
             packsEl.textContent = totalPacks.toLocaleString("ja-JP");
+            encyCountBadge.textContent = `${ownedCount}/5!`;
             dataSummaryEl.textContent =
                 `コイン: ${totalCoins.toLocaleString("ja-JP")} ! / ` +
                 `未開封パック: ${totalPacks.toLocaleString("ja-JP")} / ` +
@@ -444,118 +443,6 @@ export const menuScene: Scene = {
             body.append(grid);
         };
 
-        const buildShop = (body: HTMLElement): void => {
-            const lead = document.createElement("p");
-            lead.className = "menu-info-lead";
-            lead.textContent = `所持コイン: ${getCoins().toLocaleString("ja-JP")} !（魚のレベルアップ・進化・飼育道具はアクアリウム画面から利用できます）`;
-            body.append(lead);
-
-            const shopItems = [
-                { title: "餌やり", desc: "水槽の魚に餌をあげて元気に保つ" },
-                { title: "ろ過装置の使用", desc: "水質をきれいにして病気リスクを下げる" },
-                { title: "病気治療薬の使用", desc: "病気になった魚を治療する" },
-                { title: "水槽の飼育上限解放", desc: "水槽に入れられる魚の上限数を増やす" },
-            ];
-
-            const list = document.createElement("div");
-            list.className = "menu-info-list";
-            for (const item of shopItems) {
-                const row = document.createElement("div");
-                row.className = "menu-info-row";
-
-                const texts = document.createElement("div");
-                texts.className = "menu-info-row-texts";
-
-                const title = document.createElement("span");
-                title.className = "menu-info-row-title";
-                title.textContent = item.title;
-
-                const sub = document.createElement("span");
-                sub.className = "menu-info-row-sub";
-                sub.textContent = item.desc;
-
-                texts.append(title, sub);
-
-                const badge = document.createElement("span");
-                badge.className = "menu-info-badge menu-info-badge--muted";
-                badge.textContent = "準備中";
-
-                row.append(texts, badge);
-                list.append(row);
-            }
-            body.append(list);
-        };
-
-        const buildMissions = (body: HTMLElement): void => {
-            const totalCoins = getCoins();
-            const allFish = getAllRegisteredFish();
-            const ownedCount = allFish.filter((fish) => fish.isOwned).length;
-            const evolvedCount = allFish.filter((fish) => fish instanceof SuperFish && fish.isEvolved).length;
-            const clearedStages = Object.keys(loadHighScores()).length;
-            const activeBuffs = computeActiveFishBuffs();
-
-            const missions = [
-                {
-                    title: "水槽に魚を入れよう",
-                    desc: "アクアリウム画面から1匹以上を飼育する",
-                    done: activeBuffs.stockedFishCount > 0,
-                    progress: `${activeBuffs.stockedFishCount} / 1`,
-                },
-                {
-                    title: "釣り (音ゲー) をプレイしよう",
-                    desc: "お好きな楽曲・難易度で1曲完走する",
-                    done: clearedStages > 0,
-                    progress: `${Math.min(clearedStages, 1)} / 1`,
-                },
-                {
-                    title: "魚カードを集めよう",
-                    desc: "パック開封や釣り報酬でカードを1種類以上獲得する",
-                    done: ownedCount > 0,
-                    progress: `${ownedCount} / 1`,
-                },
-                {
-                    title: "?R の魚を !R へ進化させよう",
-                    desc: "条件を満たした ?R の魚をアクアリウムで !R に進化させる",
-                    done: evolvedCount > 0,
-                    progress: `${evolvedCount} / 1`,
-                },
-                {
-                    title: "コインを 1,000 ! 集めよう",
-                    desc: "コンボを繋げてコインを大量ゲットしよう",
-                    done: totalCoins >= 1000,
-                    progress: `${Math.min(totalCoins, 1000).toLocaleString("ja-JP")} / 1,000`,
-                },
-            ];
-
-            const list = document.createElement("div");
-            list.className = "menu-info-list";
-            for (const mission of missions) {
-                const row = document.createElement("div");
-                row.className = mission.done ? "menu-info-row menu-info-row--done" : "menu-info-row";
-
-                const texts = document.createElement("div");
-                texts.className = "menu-info-row-texts";
-
-                const title = document.createElement("span");
-                title.className = "menu-info-row-title";
-                title.textContent = mission.title;
-
-                const sub = document.createElement("span");
-                sub.className = "menu-info-row-sub";
-                sub.textContent = mission.desc;
-
-                texts.append(title, sub);
-
-                const badge = document.createElement("span");
-                badge.className = mission.done ? "menu-info-badge menu-info-badge--done" : "menu-info-badge";
-                badge.textContent = mission.done ? "達成!" : mission.progress;
-
-                row.append(texts, badge);
-                list.append(row);
-            }
-            body.append(list);
-        };
-
         const renderAquariumPreview = (): void => {
             const fishInTank = aquarium.getFish();
             navTankBadge.textContent = `${fishInTank.length}/${aquarium.capacity}`;
@@ -619,18 +506,6 @@ export const menuScene: Scene = {
         encyclopediaBtn.addEventListener(
             "click",
             () => openInfoModal("図鑑", encyclopediaBtn, buildEncyclopedia),
-            { signal },
-        );
-
-        shopBtn.addEventListener(
-            "click",
-            () => openInfoModal("ショップ", shopBtn, buildShop),
-            { signal },
-        );
-
-        missionBtn.addEventListener(
-            "click",
-            () => openInfoModal("ミッション", missionBtn, buildMissions),
             { signal },
         );
 

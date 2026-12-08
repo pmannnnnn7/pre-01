@@ -259,7 +259,20 @@
     flex-shrink: 0;
 }
 
-/* ===== Ornate Framed Plaques (Bottom-Left & Bottom-Right) ===== */
+/* ===== Bottom Action Bar (Balanced 3-Group Row) ===== */
+.menu-bottom-bar {
+    position: absolute;
+    left: 2.8cqw;
+    right: 2.8cqw;
+    bottom: 2.2cqw;
+    z-index: 5;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.8cqw;
+    pointer-events: none;
+}
+
 .menu-plaque {
     position: relative;
     display: inline-flex;
@@ -269,6 +282,7 @@
     color: #f8f2e4;
     text-align: left;
     cursor: pointer;
+    pointer-events: auto;
     transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
 }
 
@@ -312,28 +326,6 @@
     opacity: 0.84;
 }
 
-/* Bottom-Left: Aquarium Plaque */
-.menu-plaque--aquarium {
-    position: absolute;
-    left: 2.8cqw;
-    bottom: 2.3cqw;
-    z-index: 5;
-    padding: 1cqw 2cqw 1cqw 1.35cqw;
-    background: linear-gradient(180deg, rgba(35, 92, 108, 0.9) 0%, rgba(20, 62, 76, 0.94) 100%);
-    border: 2px solid rgba(186, 224, 222, 0.65);
-    box-shadow: 0 8px 20px rgba(10, 32, 42, 0.48);
-    backdrop-filter: blur(4px);
-}
-
-.menu-plaque--aquarium .menu-plaque-title {
-    font-size: clamp(12px, 1.75cqw, 22px);
-}
-
-.menu-plaque--aquarium .menu-plaque-sub {
-    font-size: clamp(8.5px, 0.92cqw, 11.5px);
-    color: #c8ece8;
-}
-
 .menu-plaque-icon {
     display: inline-flex;
     align-items: center;
@@ -341,93 +333,91 @@
     flex-shrink: 0;
 }
 
-.menu-plaque-icon--bowl {
-    width: clamp(32px, 4.1cqw, 52px);
-    height: clamp(32px, 4.1cqw, 52px);
-    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
-}
-
-.menu-plaque-icon--bowl svg,
-.menu-plaque-icon--rod svg {
+.menu-plaque-icon svg {
     width: 100%;
     height: 100%;
 }
 
-.menu-aquarium-count {
+.menu-plaque-badge {
     position: absolute;
-    top: -0.75cqw;
+    top: -0.78cqw;
     right: 0.9cqw;
-    padding: 0.15em 0.6em;
+    padding: 0.16em 0.62em;
     border-radius: 999px;
-    background: #173d4e;
-    border: 1.5px solid rgba(186, 224, 222, 0.72);
-    color: #9ef2df;
     font-size: clamp(9px, 0.98cqw, 12px);
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
-/* Bottom-Center: Sand Icons */
-.menu-sand-nav {
-    position: absolute;
-    left: 46.5%;
-    bottom: 2.1cqw;
-    transform: translateX(-50%);
-    z-index: 5;
-    display: flex;
-    align-items: flex-end;
-    gap: 2.5cqw;
+/* Bottom-Left: Aquarium Plaque */
+.menu-plaque--aquarium {
+    padding: 1.05cqw 2.1cqw 1.05cqw 1.35cqw;
+    background: linear-gradient(180deg, rgba(35, 92, 108, 0.92) 0%, rgba(20, 62, 76, 0.95) 100%);
+    border: 2px solid rgba(186, 224, 222, 0.65);
+    box-shadow: 0 8px 20px rgba(10, 32, 42, 0.48);
+    backdrop-filter: blur(4px);
 }
 
-.menu-sand-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.35cqw;
-    padding: 0.35cqw 0.55cqw;
-    border: none;
-    border-radius: 12px;
-    background: transparent;
-    color: #fdf6e3;
-    cursor: pointer;
-    transition: transform 0.14s ease, filter 0.14s ease;
+.menu-plaque--aquarium .menu-plaque-title {
+    font-size: clamp(12px, 1.8cqw, 23px);
 }
 
-.menu-sand-btn:hover {
-    transform: translateY(-3px);
-    filter: brightness(1.1);
+.menu-plaque--aquarium .menu-plaque-sub {
+    font-size: clamp(8.5px, 0.92cqw, 11.5px);
+    color: #c8ece8;
 }
 
-.menu-sand-btn:active {
-    transform: translateY(1px);
+.menu-plaque-icon--bowl {
+    width: clamp(32px, 4.2cqw, 54px);
+    height: clamp(32px, 4.2cqw, 54px);
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
 }
 
-.menu-sand-icon {
-    width: clamp(28px, 3.8cqw, 48px);
-    height: clamp(28px, 3.8cqw, 48px);
-    filter: drop-shadow(0 3px 4px rgba(58, 38, 16, 0.52));
+.menu-plaque-badge--aquarium {
+    background: #173d4e;
+    border: 1.5px solid rgba(186, 224, 222, 0.72);
+    color: #9ef2df;
 }
 
-.menu-sand-label {
-    font-size: clamp(10px, 1.25cqw, 16px);
-    font-weight: 800;
-    color: #fcf5e3;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    text-shadow: 0 2px 4px rgba(58, 38, 16, 0.75);
+/* Bottom-Center: Encyclopedia Plaque */
+.menu-plaque--encyclopedia {
+    padding: 1.05cqw 2.1cqw 1.05cqw 1.45cqw;
+    background: linear-gradient(180deg, rgba(96, 76, 52, 0.9) 0%, rgba(64, 49, 34, 0.94) 100%);
+    border: 2px solid rgba(232, 208, 162, 0.7);
+    box-shadow: 0 8px 20px rgba(32, 22, 10, 0.46);
+    backdrop-filter: blur(4px);
+}
+
+.menu-plaque--encyclopedia .menu-plaque-title {
+    font-size: clamp(12.5px, 1.8cqw, 23px);
+    color: #fff8e7;
+}
+
+.menu-plaque--encyclopedia .menu-plaque-sub {
+    font-size: clamp(8.5px, 0.92cqw, 11.5px);
+    color: #e6d3ad;
+}
+
+.menu-plaque-icon--book {
+    width: clamp(30px, 3.85cqw, 49px);
+    height: clamp(30px, 3.85cqw, 49px);
+    filter: drop-shadow(0 2px 4px rgba(40, 24, 10, 0.45));
+}
+
+.menu-plaque-badge--ency {
+    background: #473522;
+    border: 1.5px solid rgba(232, 208, 162, 0.75);
+    color: #f7df9f;
 }
 
 /* Bottom-Right: Stacked Pack + Rhythm Fishing */
 .menu-right-stack {
-    position: absolute;
-    right: 2.8cqw;
-    bottom: 2.2cqw;
-    z-index: 5;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 1.15cqw;
+    pointer-events: none;
 }
 
 /* Upper: Pack Opening Plaque */
@@ -860,94 +850,13 @@
     background: rgba(42, 74, 98, 0.95);
 }
 
-/* ===== Submenu Content Styles (図鑑 / ショップ / ミッション) ===== */
+/* ===== Encyclopedia & Fish Detail Modal Content ===== */
 .menu-info-lead {
     margin: 0;
     font-size: clamp(10.5px, 1.18cqw, 14px);
     color: #d6e4ec;
     line-height: 1.5;
 }
-
-.menu-info-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65cqw;
-}
-
-.menu-info-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.9cqw;
-    padding: 0.8cqw 1.05cqw;
-    border-radius: 10px;
-    background: rgba(16, 34, 48, 0.68);
-    border: 1px solid rgba(213, 190, 143, 0.26);
-}
-
-.menu-info-row--done {
-    border-color: rgba(158, 242, 223, 0.52);
-    background: rgba(22, 64, 72, 0.56);
-}
-
-.menu-info-row-left {
-    display: flex;
-    align-items: center;
-    gap: 0.75cqw;
-    min-width: 0;
-}
-
-.menu-info-row-texts {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15em;
-    min-width: 0;
-}
-
-.menu-info-row-title {
-    font-size: clamp(11px, 1.25cqw, 15px);
-    font-weight: 800;
-    color: #fff8ea;
-}
-
-.menu-info-row-sub {
-    font-size: clamp(9.5px, 1.02cqw, 12px);
-    color: #b8cfd9;
-}
-
-.menu-info-badge {
-    padding: 0.22em 0.7em;
-    border-radius: 999px;
-    background: rgba(40, 72, 92, 0.85);
-    border: 1px solid rgba(213, 190, 143, 0.45);
-    color: #f4d37e;
-    font-size: clamp(9.5px, 1.05cqw, 12.5px);
-    font-weight: 800;
-    white-space: nowrap;
-}
-
-.menu-info-badge--done {
-    border-color: rgba(158, 242, 223, 0.7);
-    color: #9ef2df;
-}
-
-.menu-info-badge--muted {
-    border-color: rgba(148, 163, 184, 0.35);
-    color: #9fb3c2;
-}
-
-.menu-fish-dot {
-    width: 0.85em;
-    height: 0.85em;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.menu-fish-dot--C { background: #7ee5f5; }
-.menu-fish-dot--R { background: #87efae; }
-.menu-fish-dot--SR { background: #ffd285; }
-.menu-fish-dot--qR { background: #ceb1ff; }
-.menu-fish-dot--exR { background: #ff9ab2; }
 
 /* Encyclopedia Card Grid & Fish Detail (uses shared cardAssets .rf-card) */
 .menu-ency-grid {
