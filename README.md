@@ -71,11 +71,11 @@ Rf!shでは、集めた魚カードをアクアリウムに放して泳がせ、
 
 ### 個別の役割
 
-1. 技術基盤の構築、ゲーム全体の共通ロジック、アクアリウム画面（`Scene/aquarium`）の実装
-2. パック画面（`Scene/pack`）の実装、パック開封などのロジックの実装
-3. メニュー画面（`Scene/menu`）の実装、アクアリウム画面とメニュー画面の連携
-4. リズムゲーム関連画面（`Scene/rhythmGame`、`Scene/rhythmSelect`、`Scene/rhythmResult`）およびリズムゲームのロジックの実装
-5. タイトル画面（`Scene/title`）の実装、ゲーム全体のUIデザイン方針の策定
+solidfish22 技術基盤の構築、ゲーム全体の共通ロジック、アクアリウム画面（`Scene/aquarium`）の実装
+Masaya-Sato-1223 . パック画面（`Scene/pack`）の実装、パック開封などのロジックの実装
+ryuuuu6 メニュー画面（`Scene/menu`）の実装、アクアリウム画面とメニュー画面の連携
+pmannnnnn7 リズムゲーム関連画面（`Scene/rhythmGame`、`Scene/rhythmSelect`、`Scene/rhythmResult`）およびリズムゲームのロジックの実装
+abogosura タイトル画面（`Scene/title`）の実装、ゲーム全体のUIデザイン方針の策定
 
 ## 開発において工夫した点
 
